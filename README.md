@@ -1,107 +1,109 @@
+<div align="center">
+
 # Gemini Speech-to-Text (`gemini-s2t`)
 
-> **Native 60fps Push-to-Talk AI Voice HUD & Inline Text Transformation Engine**  
-> *Cross-Platform Desktop Client (Linux • macOS • Windows) Powered by Google Gemini Multimodal Audio (`gemini-3.5-flash-lite`)*
+**Native 60fps Push-to-Talk AI Voice HUD & 4-Mode Adaptive Dictation Engine**  
+*Cross-Platform Desktop Utility (macOS • Windows • Linux) Powered by Google Gemini Multimodal Audio (`gemini-3.5-flash-lite`)*
 
-<p align="center">
-  <img src="assets/hud_animated_demo.webp" alt="Gemini Speech-to-Text Live 60fps HUD Demo" width="560" />
-</p>
+[![Release](https://img.shields.io/github/v/release/PNWcoastie/gemini-s2t?style=for-the-badge&color=4285F4)](https://github.com/PNWcoastie/gemini-s2t/releases/latest)
+[![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux-38BDF8?style=for-the-badge)](#systems-engineering--architecture-highlights)
+[![Model](https://img.shields.io/badge/Gemini-3.5%20Flash--Lite-C084FC?style=for-the-badge)](#real-world-production-telemetry--unit-economics-byok)
+[![Request Beta Access](https://img.shields.io/badge/Beta-Request%20Access-34A853?style=for-the-badge)](../../issues/new?template=access_request.yml)
+[![License](https://img.shields.io/badge/License-Proprietary%20%C2%B7%20All%20Rights%20Reserved-334155?style=for-the-badge)](./LICENSE)
 
-<p align="center">
-  <img src="assets/hud_showcase_overview.png" alt="Gemini Speech-to-Text 5-Mode Overview" width="100%" />
-</p>
+<br />
 
----
+<img src="assets/hud_animated_demo.webp" alt="Gemini Speech-to-Text v2.0 Live 60fps 3-State HUD & Bilingual Flyout Demo" width="100%" />
 
-## Overview
-
-**Gemini Speech-to-Text (`gemini-s2t`)** is a lightweight, hardware-accelerated desktop voice HUD and inline text-transformation engine built in Python and PyQt6.
-
-Hold down a global trigger (**Mouse Side Button** `Button 9` / `XButton2` or **Keyboard Hotkey**), speak naturally, and release—your speech is processed locally via **Silero ONNX Neural VAD**, compressed in-memory to **lossless FLAC**, sent directly to **Google Gemini (`gemini-3.5-flash-lite`)** in a single multimodal audio pass, and typed cleanly at your active cursor in ~1 second.
+</div>
 
 > [!IMPORTANT]
-> **Repository Status — Showcase & Invite-Only Private Beta**  
-> This public repository serves as the **engineering showcase, benchmark summary, and issue tracker** for `gemini-s2t`.  
-> The full source repository is currently in **Invite-Only Private Beta**. To request access or inquire about the project, **[open a Beta Access Request Issue](../../issues/new?template=access_request.yml)**.
+> **Public Showcase & Invite-Only Private Beta**  
+> This repository serves as the **engineering showcase, benchmark summary, and issue tracker** for `gemini-s2t`.  
+> The full source code is maintained in a private Bring-Your-Own-Key (BYOK) repository for invited collaborators.  
+> **[Request Beta Access →](../../issues/new?template=access_request.yml)** · **[Report a Bug or Share Feedback →](../../issues/new?template=feedback_or_bug.yml)**
 
 ---
 
-## Five Specialized Voice Modes + Inline Selection Editing
+## Visual Overview (2x Retina)
 
-Click the mode pill on the HUD (or use the context menu) to cycle through **5 specialized processing modes**, each with its own color-graded 60fps shader palette:
+<p align="center">
+  <img src="assets/hud_showcase_overview.png" alt="Gemini Speech-to-Text v2.0 5-Panel Mode, Collapsible Orb, Flyout & Security Overview" width="100%" />
+</p>
 
-| Mode | HUD Palette | What It Does |
+*Clockwise from top-left: (1) Collapsible 48px Logo-Only Orb in Idle Breathing & Recording Circular Bloom states; (5) 440px Frosted-Glass Bilingual Verification Flyout Card above the expanded Translate HUD and built-in Adversarial Egress Guardrail toast; (4) Translate Mode expanded 280px capsule with interactive `ES-MX` target badge; (3) Polish Mode with Cosmic theme bloom; (2) Code Mode with Elgoog Classic 4-color bloom.*
+
+---
+
+## 4-Mode Adaptive Engine & 3-State Collapsible HUD
+
+Hold a global push-to-talk trigger (**Mouse Side Button** or configurable **Keyboard Hotkey**), speak naturally, and release—your voice is trimmed locally with neural VAD, compressed losslessly in memory, processed in a single multimodal Gemini pass, and typed cleanly at your active cursor.
+
+| Mode | HUD Accent | What It Does |
 | :--- | :--- | :--- |
-| **Dictate** | **Google Blue** (`#4285F4`) | **Clean Verbatim Transcription** — Strips vocal fillers (*"um"*, *"uh"*) and false starts while keeping your exact wording, technical terms, and natural cadence intact. |
-| **Polish** | **Warm Gold** (`#FBBC04`) | **Executive Rewrite & Tightening** — Transforms rambling spoken thoughts into crisp, publication-ready prose for emails, PR descriptions, Slack messages, and docs. |
-| **Code** | **Neon Mint** (`#34A853`) | **Technical & Syntax-Aware Dictation** — Formats spoken identifiers (`snake_case`, `camelCase`, `PascalCase`), CLI flags, file paths, and code snippets accurately inside IDEs and terminals. |
-| **Expand** | **Soft Violet** (`#A142F4`) | **Structured Elaboration** — Takes brief spoken bullet points or rough shorthand and expands them into well-structured paragraphs or specifications. |
-| **Command** | **Coral Red** (`#EA4335`) | **Inline Cursor & Selection Transformation** — Highlight *any* text or code on screen, hold your trigger, and speak an instruction (e.g., *"make this more concise"*, *"translate to Spanish"*, *"convert this JSON to a TypeScript interface"*). Your highlighted selection is replaced in place. |
+| **🎙️ Dictate** | **Google Blue** (`#4285F4`) | **High-Precision Verbatim Transcription** — Converts spoken punctuation (*"period"*, *"comma"*, *"new paragraph"*, *"open quote"*), formats currencies/versions/dates, and resolves technical homophones by sentence context. |
+| **`</>` Code** | **Cyan** (`#38BDF8`) | **Voice-to-Code Syntax Transcriber** — Converts spoken casing directives (`snake_case`, `camelCase`, `PascalCase`, `SCREAMING_SNAKE_CASE`), operators, SQL keywords, and CLI flags directly into raw code with zero markdown fences or unwanted completions. |
+| **✨ Polish** | **Soft Violet** (`#C084FC`) | **Semantic Voice Backspace & Prosody Mirroring** — Removes fillers (*"um"*, *"uh"*) and false starts, silently applies mid-sentence self-corrections (*"Tuesday at 2 PM—scratch that, Wednesday at 3 PM"*), and mirrors heavy vocal stress as emphasis without expanding length. |
+| **🌐 Translate** | **Indigo** (`#818CF8`) | **Zero-Copy Bilingual Dictation + Verification Flyout** — Recognizes zero-pause spoken language overrides (*"In casual Mexican Spanish: ..."*), adapts regional dialects & cultural registers (e.g., *voseo*, *Keigo*), injects the translation at your cursor, and surfaces a 440px frosted-glass verification card with literal English back-translation and cultural nuance notes. |
+
+### 3-State Center-Anchored Pill Dynamics (`48px` ↔ `204px` ↔ `280px`)
+* **48px Collapsible Logo-Only Orb:** Double-click the Gemini star, middle-click the pill, or toggle from the tray/context menu to smoothly collapse the mode buttons, divider, and dictionary button down to a sleek 48px circular obsidian orb. Single-click anywhere on the orb to expand back out; right-click still gives full access to mode switching, dictionary additions, and settings.
+* **204px Compact Controls:** 4 volumetric vector mode switches, audio-reactive star emblem, and 1-click custom vocabulary modal.
+* **280px Translate Expansion:** Smoothly widens around its center anchor to reveal an interactive target language badge (`ES-MX`, `FR • Polite`, `JA • Polite`, or saved custom dialects).
 
 ---
 
 ## Systems Engineering & Architecture Highlights
 
-Rather than wrapping a headless browser or chaining separate speech-to-text and LLM pipelines, `gemini-s2t` was engineered from the ground up as a native desktop utility:
+Rather than wrapping an Electron browser or chaining separate ASR and LLM stages, `gemini-s2t` is engineered from the ground up as a native desktop utility:
 
-### 1. 60fps Custom `QPainter` Vector HUD & Collapsible 48px Logo Orb
-* **Zero Electron / WebView Overhead**: Rendered natively via a frameless, click-through translucent PyQt6 compositor surface (`WA_TranslucentBackground`) with two-tier off-screen `QPixmap` caching, pre-rendered high-DPI star blitting, and 48×48px dirty-rect partial idle repaints—preserving the smooth 0.5 Hz idle breathing pulse at minimal CPU and RAM compared to `400–800 MB` Electron wrappers.
-* **3-State Fluid Pill Geometry (`48px` ↔ `204px` ↔ `280px`)**: Smoothly collapses the mode buttons, divider, and dictionary control into a minimal **48px circular obsidian Gemini orb** (via star double-click, middle-click, or HUD/tray menu), expands to `204px` compact controls, or expands to `280px` with an interactive language badge in Translate mode—using a circular/stadium window mask and canvas-bounded Gaussian bloom falloff with zero rectangular glow clipping.
-* **Audio-Reactive Bloom & Spring Transitions**: Real-time microphone RMS amplitude drives multi-pass chromatic radial luminescence and spring-damped opacity curves—scaling cleanly across 1x, 2x Retina, and fractional-DPI displays.
+### 1. Native 60fps `QPainter` Compositor & Low-CPU Idle Breathing
+* **Zero Electron / WebView Bloat:** Runs on a native frameless, non-focus-stealing translucent PyQt6 surface (~70–95 MB RSS vs. `400–800 MB` for Electron wrappers).
+* **Two-Tier Off-Screen Caching & Dirty-Rect Idle Repaints:** Static glass shell and interactive keycap layers are cached off-screen; while resting idle, the 0.5 Hz breathing star repaints only a tight 48×48px region using a pre-rendered high-DPI pixmap, paired with a zero-polling POSIX event-driven signal wakeup bridge.
+* **Circular/Stadium Mask & Bounded Gaussian Bloom:** Eliminates rectangular window-mask clipping around the 48px orb so audio-reactive chromatic radiance feathers smoothly to true zero opacity on every edge.
 
-### 2. Local Neural VAD (Silero ONNX), Lossless FLAC & Single-Pass Multimodal Inference
-* **No Cascaded ASR Bottleneck**: Traditional voice tools run a two-stage pipeline (`Audio → Whisper ASR → Text → LLM Rewrite`), compounding latency and losing vocal inflection or homophone context when the ASR guesses wrong.
-* **Local Neural VAD + Lossless FLAC Wire Compression**: Captures 16 kHz mono PCM audio in volatile RAM, trims dead air and rejects fan/keyboard noise locally with CPU-only **Silero VAD ONNX** (~11–20ms inference, with automatic vectorized RMS fallback), encodes in-memory to **lossless `audio/flac`** (~40% smaller than WAV), and sends directly to **`gemini-3.5-flash-lite`** (`thinking_level=MINIMAL`) in a single multimodal pass—paired with native JSON Structured Output for Translate mode and configurable Vertex AI PayGo service tiers (`standard` / `priority` / `flex`).
-* **Fast Turnaround**: Because Gemini hears the actual audio alongside your 2-tier custom vocabulary and active mode, it resolves technical homophones, spoken punctuation, and semantic voice backspacing (*"meet at 3 PM—scratch that, make it 4 PM"*) in one shot.
+### 2. Local Neural VAD, Lossless FLAC & Single-Pass Multimodal Inference
+* **CPU-Only Local Neural VAD:** Runs lightweight local neural Voice Activity Detection (~11–20ms warm inference, with automatic vectorized RMS fallback) to reject desk thumps, keyboard clicks, and room/fan hum before any network call leaves the machine.
+* **Lossless In-Memory FLAC Compression:** Encodes trimmed 16 kHz mono audio directly in volatile RAM as lossless FLAC (~40% smaller payloads than WAV) and immediately zeros out every PCM and byte buffer after completion—leaving zero audio remnants on disk or in memory.
+* **Single-Pass Multimodal Understanding + Structured Outputs:** Sends audio directly to `gemini-3.5-flash-lite` (`thinking_level=MINIMAL`) with a merged 2-tier custom technical dictionary, native JSON Structured Outputs for Translate mode, and configurable Vertex AI PayGo service tiers (`Standard`, `Priority`, `Flex`).
 
-### 3. Cross-Platform OS Input & Non-Destructive Clipboard Hygiene
-* **Unified Hardware Push-to-Talk**: Low-overhead global input hooks capture side mouse buttons (`Button 9` on Linux X11/Wayland, `XButton2` on macOS Quartz & Windows Win32) and configurable keyboard hotkeys (`F9`) without blocking normal cursor movement.
-* **State-Preserving Cursor Injection**: Before injecting dictated or transformed text into the focused window, the engine snapshots the user's existing clipboard, performs atomic paste injection (with terminal-aware keystroke routing for emulators like GNOME Terminal, Kitty, Alacritty, iTerm2, and Windows Terminal), and restores the original clipboard state afterward.
-* **Zero Audio Disk Persistence**: Microphone buffers live strictly in volatile RAM for the duration of the API request and are immediately garbage-collected—never written to disk.
-
-### 4. Modular Python Packaging & One-Prompt Agentic Onboarding
-* **Clean Modular Architecture & `pyproject.toml`**: Organized into single-responsibility modules (`config.py`, `prompts.py`, `scrubbers.py`, `audio.py`, `stt_client.py`, `x11_inject.py`, and a `hud/` package) with a standard `pyproject.toml` (`gemini-s2t` entry point) and hardened Linux `systemd --user` service unit.
-* **Prompt-to-Desktop-App in 60 Seconds**: Includes a dedicated `.agents` onboarding skill engineered for **Google Antigravity 2.0**—autonomously detecting Linux, macOS, or Windows, wiring the user's BYOK Gemini API key or Vertex AI ADC credentials, running the **180-test verification suite**, and installing a native standalone desktop app (`~/Applications/Gemini Speech-to-Text.app` on macOS, `~/.local/share/applications/*.desktop` or `systemd --user` on Linux, or windowless `pythonw.exe` shortcuts on Windows).
+### 3. Safety Guardrails & Non-Destructive Cross-Platform Injection
+* **Focus Guard & Context-Aware Paste:** Tracks active window focus on Linux (X11) so text injection aborts safely if focus shifts mid-request; preserves and restores the user's clipboard atomically across macOS (`Cmd+V`), Windows (`Ctrl+V`), and Linux (terminal-aware `Ctrl+Shift+V` without accidental newline execution).
+* **Adversarial Egress & Budget Circuit Breakers:** Quarantines destructive shell commands (`rm -rf`, `sudo`, `mkfs`, `dd`, piped shell execution) in prose modes, enforces a 90-second safety recording cap, and stops requests automatically if today's spend reaches the configurable daily budget cap.
+* **Turnkey Standalone Desktop Installation & Automated Verification:** Ships with native desktop app & login auto-start support across macOS (`.app` + `LaunchAgent`), Windows (windowless `pythonw` shortcuts), and Linux (`.desktop` + hardened `systemd --user` sandboxing), backed by **180 automated unit tests**.
 
 ---
 
 ## Real-World Production Telemetry & Unit Economics (BYOK)
 
-Commercial AI dictation subscriptions typically charge **`$10.00 – $15.00 / month`** (`$120–$180/year`). Because `gemini-s2t` uses a **Bring Your Own Key (BYOK)** architecture directly against Google's `gemini-3.5-flash-lite` pricing, actual API costs are fractions of a cent.
+Commercial AI dictation subscriptions typically charge **`$10.00 – $15.00 / month`** (`$120 – $180 / year`). Using a **Bring Your Own Key (BYOK)** architecture directly against Google's `gemini-3.5-flash-lite` pricing keeps real-world costs to fractions of a cent.
 
-Below is empirical production telemetry recorded across **3,529 real-world dictations** over 29 days of daily software engineering and writing use:
+Empirical production telemetry recorded across **3.5 months of daily software engineering and writing use** (`2026-09` through `2026-12`):
 
 | Metric | Recorded Production Value |
 | :--- | :--- |
-| **Total Dictations Analyzed** | `3,529` sessions |
-| **Average Dictation Duration** | `15.74 seconds` (~35–45 words spoken) |
-| **Mode Distribution** | `70.0%` Polish • `21.7%` Dictate • `8.3%` Command / Expand / Code |
-| **Average Cost per Dictation** | **`$0.000461`** (~`1/20th` of one cent) |
-| **Dictations per `$1.00` of API Spend** | **`~2,169 dictations`** (~9.5 hours of continuous speech) |
-| **Cumulative 29-Day API Spend (Heavy Daily Use)** | **`$1.63 total`** (vs. `$12–$15/mo` SaaS subscription) |
+| **Total Real-World Dictations** | **`6,039` sessions** |
+| **Total Spoken Audio Processed** | **`27.86 hours`** (`1,671.4 minutes` / `16.61s` avg per dictation) |
+| **Mode Distribution** | `62.1%` Dictate • `35.2%` Polish • `1.7%` Translate • `1.1%` Code |
+| **Cumulative API Spend** | **`$2.67` recorded** (`$3.32` normalized at uniform `3.5 Flash-Lite` rates) |
+| **Average Cost per Dictation** | **`$0.00044 – $0.00055`** (~`1/20th` of one cent) |
+| **Dictations per `$1.00` of API Spend** | **`~1,819 dictations`** (~`8.4 hours` of continuous speech) |
 
----
-
-## Built-In Cost & Usage Telemetry Dialog
-
-Users can right-click the HUD at any time and open **Usage & Cost Stats** to inspect their local SQLite/JSON session ledger, broken down by time window (**Session**, **Today**, **7 Days**, **30 Days**, **All Time**), token counts, audio duration, and exact USD cost:
-
-* **Custom Dictionary Dialog**: Add domain-specific jargon, product names, internal acronyms, or uncommon proper nouns directly from the HUD right-click menu.
-* **Live Microphone & Trigger Switcher**: Hot-swap audio input devices or toggle between Mouse Side Button (`Button 9` / `XButton2`) and Keyboard (`F9`) without restarting the app.
+*Includes built-in **Cost & Quota Telemetry** dashboard (Today's Pulse, Month-to-Date spend, projected monthly run-rate, effective PayGo tier tracking, and mode breakdown), **Custom Dictionary Modal**, and **Acoustic Earcons Settings**.*
 
 ---
 
 ## Requesting Access / Contact
 
-The full source repository (`gemini-s2t-byok`)—including the cross-platform desktop app installer and the one-prompt Google Antigravity 2.0 setup skill—is currently shared via **private repository invitation**.
+The full source repository (`gemini-s2t-byok`)—including the cross-platform desktop app installer and turnkey onboarding—is shared via **private repository invitation**.
 
-* **Request Beta Access**: [**Open an Access Request Issue →**](../../issues/new?template=access_request.yml)
-* **Bug Reports & Feature Feedback (Invited Testers)**: [**Open a Feedback Issue →**](../../issues/new?template=feedback_or_bug.yml)
+* **Request Beta Access:** [**Open an Access Request Issue →**](../../issues/new?template=access_request.yml)
+* **Bug Reports & Feature Feedback (Invited Testers):** [**Open a Feedback Issue →**](../../issues/new?template=feedback_or_bug.yml)
 
 ---
 
 ## Disclaimer & Attribution
 
-* **Independent Project**: `gemini-s2t` is an independent software engineering project built using the official Google GenAI SDK (`google-genai`) and the Google Gemini API. It is **not** affiliated with, endorsed by, or sponsored by Google LLC.
-* **Trademarks**: "Google" and "Gemini" are trademarks of Google LLC.
-* **License**: Copyright © 2026 [PNWcoastie](https://github.com/PNWcoastie). All rights reserved.
+* **Independent Project:** `gemini-s2t` is an independent Bring-Your-Own-Key (BYOK) software engineering project built using the official Google GenAI SDK (`google-genai`) and the Google Gemini / Vertex AI APIs. It is **not** affiliated with, endorsed by, or sponsored by Google LLC.
+* **Trademarks:** "Google", "Gemini", and "Vertex AI" are trademarks of Google LLC.
+* **License:** Copyright © 2026 [PNWcoastie](https://github.com/PNWcoastie). All rights reserved. See [`LICENSE`](./LICENSE).
