@@ -1,7 +1,7 @@
 # Gemini Speech-to-Text (`gemini-s2t`)
 
 > **Native 60fps Push-to-Talk AI Voice HUD & Inline Text Transformation Engine**  
-> *Cross-Platform Desktop Client (Linux • macOS • Windows) Powered by Google Gemini Multimodal Audio (`gemini-3.5-flash`)*
+> *Cross-Platform Desktop Client (Linux • macOS • Windows) Powered by Google Gemini Multimodal Audio (`gemini-3.5-flash-lite`)*
 
 <p align="center">
   <img src="assets/hud_animated_demo.webp" alt="Gemini Speech-to-Text Live 60fps HUD Demo" width="560" />
@@ -17,7 +17,7 @@
 
 **Gemini Speech-to-Text (`gemini-s2t`)** is a lightweight, hardware-accelerated desktop voice HUD and inline text-transformation engine built in Python and PyQt6.
 
-Hold down a global trigger (**Mouse Side Button** `Button 9` / `XButton2` or **Keyboard Hotkey**), speak naturally, and release—your speech is streamed directly to **Google Gemini (`gemini-2.5/3.5-flash`)** in a single multimodal audio pass and typed cleanly at your active cursor in milliseconds.
+Hold down a global trigger (**Mouse Side Button** `Button 9` / `XButton2` or **Keyboard Hotkey**), speak naturally, and release—your speech is processed locally via **Silero ONNX Neural VAD**, compressed in-memory to **lossless FLAC**, sent directly to **Google Gemini (`gemini-3.5-flash-lite`)** in a single multimodal audio pass, and typed cleanly at your active cursor in ~1 second.
 
 > [!IMPORTANT]
 > **Repository Status — Showcase & Invite-Only Private Beta**  
@@ -44,30 +44,30 @@ Click the mode pill on the HUD (or use the context menu) to cycle through **5 sp
 
 Rather than wrapping a headless browser or chaining separate speech-to-text and LLM pipelines, `gemini-s2t` was engineered from the ground up as a native desktop utility:
 
-### 1. 60fps Custom `QPainter` Vector & Shader Pipeline (~40 MB RAM)
-* **Zero Electron / WebView Overhead**: Rendered natively via a frameless, click-through translucent PyQt6 compositor surface (`WA_TranslucentBackground`), consuming **~40 MB of RAM** compared to `400–800 MB` for Electron-based voice wrappers.
-* **Asymmetric Audio-Envelope Physics**: Real-time microphone RMS amplitude is processed through an asymmetric exponential moving average (fast attack, smooth exponential decay) that drives the 12-bar voice visualizer and multi-stop radial bloom at a locked 60fps.
-* **Procedural Emblem & Spring Transitions**: All iconography, mode-pill typography, and state transitions (`Idle` → `Listening` → `Thinking` → `Success`) are mathematically rendered via procedural `QPainterPath` bezier geometry and spring-damped opacity curves—scaling cleanly across 1x, 2x Retina, and fractional-DPI displays.
+### 1. 60fps Custom `QPainter` Vector HUD & Collapsible 48px Logo Orb
+* **Zero Electron / WebView Overhead**: Rendered natively via a frameless, click-through translucent PyQt6 compositor surface (`WA_TranslucentBackground`) with two-tier off-screen `QPixmap` caching, pre-rendered high-DPI star blitting, and 48×48px dirty-rect partial idle repaints—preserving the smooth 0.5 Hz idle breathing pulse at minimal CPU and RAM compared to `400–800 MB` Electron wrappers.
+* **3-State Fluid Pill Geometry (`48px` ↔ `204px` ↔ `280px`)**: Smoothly collapses the mode buttons, divider, and dictionary control into a minimal **48px circular obsidian Gemini orb** (via star double-click, middle-click, or HUD/tray menu), expands to `204px` compact controls, or expands to `280px` with an interactive language badge in Translate mode—using a circular/stadium window mask and canvas-bounded Gaussian bloom falloff with zero rectangular glow clipping.
+* **Audio-Reactive Bloom & Spring Transitions**: Real-time microphone RMS amplitude drives multi-pass chromatic radial luminescence and spring-damped opacity curves—scaling cleanly across 1x, 2x Retina, and fractional-DPI displays.
 
-### 2. Single-Pass Multimodal Audio Inference
+### 2. Local Neural VAD (Silero ONNX), Lossless FLAC & Single-Pass Multimodal Inference
 * **No Cascaded ASR Bottleneck**: Traditional voice tools run a two-stage pipeline (`Audio → Whisper ASR → Text → LLM Rewrite`), compounding latency and losing vocal inflection or homophone context when the ASR guesses wrong.
-* **Direct PCM-to-Gemini Streaming**: `gemini-s2t` captures 16 kHz mono PCM audio in memory and sends the audio buffer—paired with any highlighted screen selection and user dictionary terms—directly to `gemini-2.5-flash` in a **single multimodal inference pass**.
-* **Sub-Second Turnaround**: Because Gemini hears the actual audio alongside your custom vocabulary and active mode, it resolves technical homophones, spoken punctuation, and self-corrections (*"meet at 3 PM—actually make that 4 PM"*) in one shot.
+* **Local Neural VAD + Lossless FLAC Wire Compression**: Captures 16 kHz mono PCM audio in volatile RAM, trims dead air and rejects fan/keyboard noise locally with CPU-only **Silero VAD ONNX** (~11–20ms inference, with automatic vectorized RMS fallback), encodes in-memory to **lossless `audio/flac`** (~40% smaller than WAV), and sends directly to **`gemini-3.5-flash-lite`** (`thinking_level=MINIMAL`) in a single multimodal pass—paired with native JSON Structured Output for Translate mode and configurable Vertex AI PayGo service tiers (`standard` / `priority` / `flex`).
+* **Fast Turnaround**: Because Gemini hears the actual audio alongside your 2-tier custom vocabulary and active mode, it resolves technical homophones, spoken punctuation, and semantic voice backspacing (*"meet at 3 PM—scratch that, make it 4 PM"*) in one shot.
 
 ### 3. Cross-Platform OS Input & Non-Destructive Clipboard Hygiene
 * **Unified Hardware Push-to-Talk**: Low-overhead global input hooks capture side mouse buttons (`Button 9` on Linux X11/Wayland, `XButton2` on macOS Quartz & Windows Win32) and configurable keyboard hotkeys (`F9`) without blocking normal cursor movement.
 * **State-Preserving Cursor Injection**: Before injecting dictated or transformed text into the focused window, the engine snapshots the user's existing clipboard, performs atomic paste injection (with terminal-aware keystroke routing for emulators like GNOME Terminal, Kitty, Alacritty, iTerm2, and Windows Terminal), and restores the original clipboard state afterward.
 * **Zero Audio Disk Persistence**: Microphone buffers live strictly in volatile RAM for the duration of the API request and are immediately garbage-collected—never written to disk.
 
-### 4. One-Prompt Agentic Onboarding for Google Antigravity 2.0
-* **Self-Configuring Cross-Platform Installer**: Includes a dedicated `.agents` onboarding skill engineered for **Google Antigravity 2.0**.
-* **Prompt-to-Desktop-App in 60 Seconds**: When an invited user opens the repository in Antigravity 2.0 and pastes a single onboarding prompt, the agent autonomously detects the host OS (Linux, macOS, or Windows), configures the virtual environment and audio dependencies, validates the user's BYOK Gemini API key or Vertex AI ADC credentials, runs the 155-test verification suite, and installs a native standalone desktop app (`~/Applications/Gemini Speech-to-Text.app` on macOS, `~/.local/share/applications/*.desktop` on Linux, or windowless `pythonw.exe` Start Menu & Startup shortcuts on Windows).
+### 4. Modular Python Packaging & One-Prompt Agentic Onboarding
+* **Clean Modular Architecture & `pyproject.toml`**: Organized into single-responsibility modules (`config.py`, `prompts.py`, `scrubbers.py`, `audio.py`, `stt_client.py`, `x11_inject.py`, and a `hud/` package) with a standard `pyproject.toml` (`gemini-s2t` entry point) and hardened Linux `systemd --user` service unit.
+* **Prompt-to-Desktop-App in 60 Seconds**: Includes a dedicated `.agents` onboarding skill engineered for **Google Antigravity 2.0**—autonomously detecting Linux, macOS, or Windows, wiring the user's BYOK Gemini API key or Vertex AI ADC credentials, running the **180-test verification suite**, and installing a native standalone desktop app (`~/Applications/Gemini Speech-to-Text.app` on macOS, `~/.local/share/applications/*.desktop` or `systemd --user` on Linux, or windowless `pythonw.exe` shortcuts on Windows).
 
 ---
 
 ## Real-World Production Telemetry & Unit Economics (BYOK)
 
-Commercial AI dictation subscriptions typically charge **`$10.00 – $15.00 / month`** (`$120–$180/year`). Because `gemini-s2t` uses a **Bring Your Own Key (BYOK)** architecture directly against Google's `gemini-2.5-flash` pricing, actual API costs are fractions of a cent.
+Commercial AI dictation subscriptions typically charge **`$10.00 – $15.00 / month`** (`$120–$180/year`). Because `gemini-s2t` uses a **Bring Your Own Key (BYOK)** architecture directly against Google's `gemini-3.5-flash-lite` pricing, actual API costs are fractions of a cent.
 
 Below is empirical production telemetry recorded across **3,529 real-world dictations** over 29 days of daily software engineering and writing use:
 
